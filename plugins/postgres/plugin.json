@@ -1,0 +1,10 @@
+{"id":"postgres","name":"PostgreSQL","version":"18","service":"db",
+ "logo":"https://www.postgresql.org/media/img/about/press/elephant.png","website":"https://www.postgresql.org","category":"database",
+ "description":{"vi":"Cơ sở dữ liệu PostgreSQL, chỉ mở trong máy chủ","en":"PostgreSQL database, reachable from this server only"},
+ "params":[{"key":"POSTGRES_PASSWORD","label":{"vi":"Mật khẩu user postgres","en":"Password of the postgres user"},"secret":true,"generate":true}],
+ "actions":[
+  {"id":"create-db","label":{"vi":"Tạo database và user","en":"Create database and user"},"service":"db",
+   "params":[{"key":"DB","label":{"vi":"Tên database, cũng là tên user","en":"Database name, also the user name"},"pattern":"[a-z_][a-z0-9_]{0,40}"},
+             {"key":"DB_PASSWORD","label":{"vi":"Mật khẩu","en":"Password"},"pattern":"[A-Za-z0-9_-]{12,64}","secret":true,"generate":true}],
+   "command":["sh","-c","psql -v ON_ERROR_STOP=1 -U postgres -c \"CREATE USER \\\"$DB\\\" PASSWORD '$DB_PASSWORD'\" -c \"CREATE DATABASE \\\"$DB\\\" OWNER \\\"$DB\\\"\""]},
+  {"id":"list-db","label":{"vi":"Xem danh sách database","en":"List databases"},"service":"db","command":["psql","-U","postgres","-l"]}]}

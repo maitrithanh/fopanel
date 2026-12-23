@@ -1,0 +1,6 @@
+{"id":"redis","name":"Redis","version":"7","service":"redis",
+ "logo":"https://redis.io/icon.png","website":"https://redis.io","category":"database",
+ "description":{"vi":"Bộ nhớ đệm và hàng đợi, chỉ mở trong máy chủ","en":"Cache and queue, reachable from this server only"},
+ "params":[{"key":"REDIS_PASSWORD","label":{"vi":"Mật khẩu","en":"Password"},"secret":true,"generate":true,"pattern":"[A-Za-z0-9_-]+"}],
+ "actions":[{"id":"info","label":{"vi":"Xem bộ nhớ đang dùng","en":"Show memory use"},"service":"redis",
+   "command":["sh","-c","REDISCLI_AUTH=\"$REDIS_PASSWORD\" redis-cli info memory"]}]}

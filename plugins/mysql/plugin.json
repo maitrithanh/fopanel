@@ -1,0 +1,11 @@
+{"id":"mysql","name":"MySQL","version":"8.4","service":"db",
+ "logo":"https://www.mysql.com/favicon.ico","website":"https://www.mysql.com","category":"database",
+ "description":{"vi":"Cơ sở dữ liệu MySQL, chỉ mở trong máy chủ","en":"MySQL database, reachable from this server only"},
+ "params":[{"key":"MYSQL_ROOT_PASSWORD","label":{"vi":"Mật khẩu root","en":"Root password"},"secret":true,"generate":true}],
+ "actions":[
+  {"id":"create-db","label":{"vi":"Tạo database và user","en":"Create database and user"},"service":"db",
+   "params":[{"key":"DB","label":{"vi":"Tên database, cũng là tên user","en":"Database name, also the user name"},"pattern":"[A-Za-z0-9_]{1,32}"},
+             {"key":"DB_PASSWORD","label":{"vi":"Mật khẩu","en":"Password"},"pattern":"[A-Za-z0-9_-]{12,64}","secret":true,"generate":true}],
+   "command":["sh","-c","MYSQL_PWD=\"$MYSQL_ROOT_PASSWORD\" mysql -uroot -e \"CREATE DATABASE \\`$DB\\`; CREATE USER '$DB'@'%' IDENTIFIED BY '$DB_PASSWORD'; GRANT ALL ON \\`$DB\\`.* TO '$DB'@'%';\""]},
+  {"id":"list-db","label":{"vi":"Xem danh sách database","en":"List databases"},"service":"db",
+   "command":["sh","-c","MYSQL_PWD=\"$MYSQL_ROOT_PASSWORD\" mysql -uroot -e 'SHOW DATABASES'"]}]}

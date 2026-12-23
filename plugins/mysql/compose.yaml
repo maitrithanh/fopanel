@@ -1,0 +1,11 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports: ["127.0.0.1:${PORT}:3306"]
+    volumes: ["${DATA_DIR}/mysql:/var/lib/mysql"]
+    # Small-server settings: roughly 200 MB instead of 450 MB.
+    command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=64M"]
+    stop_grace_period: 1m

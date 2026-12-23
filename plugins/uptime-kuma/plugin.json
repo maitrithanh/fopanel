@@ -1,0 +1,3 @@
+{"id":"uptime-kuma","name":"Uptime Kuma","version":"1","web":true,"service":"kuma",
+ "logo":"https://uptime.kuma.pet/img/icon.svg","website":"https://uptime.kuma.pet","category":"tool",
+ "description":{"vi":"Theo dõi website và gửi cảnh báo khi sập","en":"Watches your sites and alerts you when one goes down"}}

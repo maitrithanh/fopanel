@@ -1,0 +1,6 @@
+services:
+  kuma:
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    ports: ["127.0.0.1:${PORT}:3001"]
+    volumes: ["${DATA_DIR}/kuma:/app/data"]

@@ -1,0 +1,10 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    # The password goes through stdin so it does not show up in the process list.
+    command: ["sh", "-c", "printf 'requirepass %s\nappendonly yes\ndir /data\n' \"$$REDIS_PASSWORD\" | exec redis-server -"]
+    ports: ["127.0.0.1:${PORT}:6379"]
+    volumes: ["${DATA_DIR}/redis:/data"]

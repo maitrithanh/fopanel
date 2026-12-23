@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:${PORT}:5432"]
+    volumes: ["${DATA_DIR}/postgres:/var/lib/postgresql"]
+    shm_size: 128mb
+    stop_grace_period: 1m

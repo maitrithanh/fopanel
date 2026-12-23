@@ -1,0 +1,3 @@
+{"id":"gitea","name":"Gitea","version":"1","web":true,"service":"gitea",
+ "logo":"https://about.gitea.com/gitea.svg","website":"https://about.gitea.com","category":"tool",
+ "description":{"vi":"Kho git riêng, nhẹ","en":"Lightweight private git hosting"}}

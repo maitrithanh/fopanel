@@ -1,0 +1,4 @@
+{"id":"wordpress","name":"WordPress","version":"6","web":true,"service":"web",
+ "logo":"https://s.w.org/style/images/about/WordPress-logotype-simplified.png","website":"https://wordpress.org","category":"website",
+ "description":{"vi":"WordPress kèm MySQL riêng","en":"WordPress with its own MySQL"},
+ "params":[{"key":"DB_PASSWORD","label":{"vi":"Mật khẩu database","en":"Database password"},"secret":true,"generate":true}]}
